@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlowMart — Mini E-Commerce + Wallet</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>GlowMart</h1>
+    </div>
+
+    <div class="search">
+      <input id="search" type="search" placeholder="Search products…" aria-label="Search products">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+    </div>
+
+    <div class="header-actions">
+      <button id="historyBtn" class="pill">🧾 History</button>
+      <button id="walletBtn" class="pill">💳 Wallet <span class="badge" id="balanceBadge">₹0</span></button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Catalog -->
+    <section class="catalog card">
+      <div class="card-head">
+        <span class="chip">✨ Curated Picks</span>
+        <span class="chip">Free shipping over <strong>₹999</strong></span>
+      </div>
+      <div id="products" class="products"></div>
+    </section>
+
+    <!-- Cart -->
+    <aside class="cart card" aria-label="Shopping cart">
+      <div class="cart-head">
+        <strong>Cart</strong>
+        <button id="clearCart" class="btn-outline btn-danger">Clear</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-foot">
+        <div class="row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+        <div class="row"><span>GST (18%)</span><span id="tax">₹0</span></div>
+        <div class="row total"><span>Total</span><span id="total">₹0</span></div>
+        <button id="checkoutBtn" class="primary">Pay with Wallet</button>
+        <small class="muted">Simulation only — no real payments.</small>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-foot">
+    © 2025 GlowMart Demo • Single-file assets • Pure HTML/CSS/JS
+  </footer>
+
+  <!-- Wallet Modal -->
+  <dialog id="walletDialog">
+    <div class="modal">
+      <header class="modal-head">
+        <strong>Digital Wallet</strong>
+        <button class="btn-outline" onclick="walletDialog.close()">Close</button>
+      </header>
+      <div class="modal-body">
+        <div class="row space">
+          <div>Current Balance</div>
+          <div id="walletBalance" class="code">₹0</div>
+        </div>
+        <div class="form">
+          <label for="amountInput">Add Money (₹)</label>
+          <input id="amountInput" type="number" min="1" step="1" placeholder="e.g., 500" />
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="NetBanking">NetBanking</option>
+          </select>
+          <button id="confirmAddMoney" class="primary">Add to Wallet</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- History Modal -->
+  <dialog id="historyDialog">
+    <div class="modal">
+      <header class="modal-head">
+        <strong>Order History</strong>
+        <button class="btn-outline" onclick="historyDialog.close()">Close</button>
+      </header>
+      <div id="historyContent" class="modal-body">
+        <p class="muted">No orders yet.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Receipt Modal -->
+  <dialog id="receiptDialog">
+    <div class="modal">
+      <header class="modal-head">
+        <strong>Payment Successful</strong>
+        <button class="btn-outline" onclick="receiptDialog.close()">Close</button>
+      </header>
+      <div id="receiptContent" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
